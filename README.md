@@ -4,7 +4,7 @@ What [Keel](https://github.com/SEARATS/sp-rats-keel), the Sea Power mod loader, 
 
 | | |
 |---|---|
-| **Version** | 1.0.0 |
+| **Version** | 1.1.0 |
 | **DLL** | `SeaPowerKeel.Contract.dll`, comes with Keel |
 | **For** | parts of Keel: DLLs in Keel's own folder that add something to the loader |
 | **Not for** | mods: they use Keel itself, see [for mod authors](https://github.com/SEARATS/sp-rats-keel/blob/main/docs/for-mod-authors.md) |
