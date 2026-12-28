@@ -1,0 +1,6 @@
+<Project>
+  <!--The contract's version, in one place: the DLL carries it, and a part built against it asks for it (KeelPart.targets).-->
+  <PropertyGroup>
+    <KeelContractVersion>1.0.0</KeelContractVersion>
+  </PropertyGroup>
+</Project>

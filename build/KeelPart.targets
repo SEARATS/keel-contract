@@ -1,0 +1,33 @@
+<Project>
+  <!--Imported at the end of a part's project. Writes the part's manifest (<AssemblyName>.part.ini) next to its DLL from these properties,
+      so the manifest and the DLL never disagree:
+        KeelPartId        the part's id, e.g. keel-audio
+        KeelPartType      the class that implements IKeelPart
+        KeelPartStart     before-mods (default) or main-menu
+        KeelPartRequires  other parts it uses, e.g. keel-audio >= 1.2, keel-events
+        KeelPartContract  the oldest contract it can live with (default: the one it is built against)-->
+  <Import Project="KeelContract.props" />
+
+  <PropertyGroup>
+    <KeelPartStart Condition="'$(KeelPartStart)' == ''">before-mods</KeelPartStart>
+    <KeelPartContract Condition="'$(KeelPartContract)' == ''">$(KeelContractVersion)</KeelPartContract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\SeaPowerKeel.Contract.csproj"><Private>false</Private></ProjectReference>
+  </ItemGroup>
+
+  <Target Name="WriteKeelPartManifest" AfterTargets="Build">
+    <Error Condition="'$(KeelPartId)' == '' Or '$(KeelPartType)' == ''" Text="A Keel part needs KeelPartId and KeelPartType." />
+    <ItemGroup>
+      <KeelPartLine Include="[Part]" />
+      <KeelPartLine Include="Id=$(KeelPartId)" />
+      <KeelPartLine Include="Type=$(KeelPartType)" />
+      <KeelPartLine Include="Version=$(Version)" />
+      <KeelPartLine Include="Contract=$(KeelPartContract)" />
+      <KeelPartLine Include="Start=$(KeelPartStart)" />
+      <KeelPartLine Include="Requires=$(KeelPartRequires)" Condition="'$(KeelPartRequires)' != ''" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(OutDir)$(AssemblyName).part.ini" Lines="@(KeelPartLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>
