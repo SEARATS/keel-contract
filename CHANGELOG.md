@@ -2,4 +2,4 @@
 
 ## Unreleased
 
-- First version: what Keel Audio and the mod manager need of Keel
+- First version: a part's start, log, report section, Options rows, settings, a call every frame, the game's state, the switched-on mods
